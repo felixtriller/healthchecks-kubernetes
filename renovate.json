@@ -17,6 +17,11 @@
       "groupName": "golang.org/x",
       "matchManagers": ["gomod"],
       "matchPackageNames": ["/^golang\\.org/x//"]
+    },
+    {
+      "description": "The chart's own image tag is bumped by the release process, in sync with Chart.yaml",
+      "matchPackageNames": ["ghcr.io/felixtriller/healthchecks-kubernetes"],
+      "enabled": false
     }
   ]
 }
