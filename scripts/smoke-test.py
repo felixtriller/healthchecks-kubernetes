@@ -176,7 +176,7 @@ def main():
                 {"name": "build", "emptyDir": {}},
             ]
             pod["initContainers"] = [{
-                "name": "build", "image": "golang:1.25-alpine",
+                "name": "build", "image": "golang:1.27-alpine",
                 "securityContext": {"runAsUser": 65532, "runAsGroup": 65532, "allowPrivilegeEscalation": False, "capabilities": {"drop": ["ALL"]}},
                 "env": [{"name": "GOCACHE", "value": "/build/cache"}, {"name": "GOMODCACHE", "value": "/build/modules"}],
                 "command": ["sh", "-ec", "tar xzf /source/source.tgz -C /build; cd /build; go mod tidy; CGO_ENABLED=0 go build -o /output/controller ./cmd/healthchecks-kubernetes; cp /etc/ssl/certs/ca-certificates.crt /output/ca-certificates.crt"],
